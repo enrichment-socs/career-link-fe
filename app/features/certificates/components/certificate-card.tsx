@@ -5,8 +5,8 @@ import { Download, Eye, Calendar } from "lucide-react";
 import { NavLink } from "react-router";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import domtoimage from "dom-to-image";
 import { format } from "date-fns";
+import { downloadCertificate } from "~/features/certificates/api/certificate-file";
 
 interface CertificateCardProps {
   certificate: Certificate;
@@ -19,22 +19,9 @@ export const CertificateCard = ({
   viewMode = "list",
   onDelete,
 }: CertificateCardProps) => {
-  const handleDownloadImage = async () => {
-    const element = document.getElementById("certificate");
-    if (element) {
-      domtoimage
-        .toPng(element)
-        .then((dataUrl) => {
-          const link = document.createElement("a");
-          link.download = `certificate-${certificate.id || "unknown"}.jpg`;
-          link.href = dataUrl;
-          link.click();
-        })
-        .catch((error) => {
-          console.error("Error downloading certificate: ", error);
-        });
-    }
-  };
+  // PDF is the print format, so it is what the list's one-click download gives.
+  // Use the preview page to pick PNG or JPG instead.
+  const handleDownloadImage = () => downloadCertificate(certificate.id, "pdf");
 
   if (viewMode === "grid") {
     return (

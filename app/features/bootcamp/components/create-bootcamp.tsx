@@ -44,6 +44,10 @@ export const CreateBootcamp = ({
       speaker_id: "",
       about_this_bootcamp: "",
       batch: "1",
+      certificate_program_name: "",
+      certificate_track: "",
+      certificate_signatory_name: "",
+      certificate_signatory_title: "",
     },
   });
 
@@ -147,6 +151,41 @@ export const CreateBootcamp = ({
               label="Speaker Name"
               type="text"
               name="speaker_id"
+            />
+
+            <div className="pt-2">
+              <h4 className="font-semibold">Certificate</h4>
+              <p className="text-sm text-muted-foreground">
+                Printed on certificates for this bootcamp. Leave blank to use the defaults.
+              </p>
+            </div>
+            <Field
+              control={form.control}
+              placeholder="IT Bootcamp Program"
+              label="Program Name"
+              type="text"
+              name="certificate_program_name"
+            />
+            <Field
+              control={form.control}
+              placeholder="Defaults to the bootcamp name"
+              label="Track"
+              type="text"
+              name="certificate_track"
+            />
+            <Field
+              control={form.control}
+              placeholder="Ir. Andry Chowanda, S.Kom., MM, Ph.D"
+              label="Signatory Name"
+              type="text"
+              name="certificate_signatory_name"
+            />
+            <Field
+              control={form.control}
+              placeholder="Head of CS Department - Greater Jakarta"
+              label="Signatory Title"
+              type="text"
+              name="certificate_signatory_title"
             />
           </div>
         )}

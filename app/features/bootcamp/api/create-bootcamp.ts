@@ -30,6 +30,13 @@ export const createBootcampInputSchema = z.object({
     }, {
       message: "Batch must be a number greater than or equal to 1"
     }),
+  // Printed on the certificate. Left blank, each falls back to the value
+  // configured on the server, except the track which falls back to the
+  // bootcamp name.
+  certificate_program_name: z.string().max(255).optional(),
+  certificate_track: z.string().max(255).optional(),
+  certificate_signatory_name: z.string().max(255).optional(),
+  certificate_signatory_title: z.string().max(255).optional(),
 });
 
 export type CreateBootcampInput = z.infer<typeof createBootcampInputSchema>;

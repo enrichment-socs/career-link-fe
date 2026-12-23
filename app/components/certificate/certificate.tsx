@@ -1,58 +1,58 @@
-import certificatebg from "~/asset/certificate.png"
-import sign from "~/asset/sign.png"
-import sign2 from "~/asset/sign2.png"
-import type { Certificate } from "~/types/api"
-import { Button } from "~/components/ui/button"
-import { Trash2 } from "lucide-react"
+import { useState } from "react";
+import { Trash2 } from "lucide-react";
+import { Button } from "~/components/ui/button";
+import { certificatePreviewUrl } from "~/features/certificates/api/certificate-file";
+import type { Certificate } from "~/types/api";
 
 interface Props {
-    certificate: Certificate
-    onDelete?: (id: string) => void
+  certificate: Certificate;
+  onDelete?: (id: string) => void;
 }
 
-const CertificateCard = ({certificate, onDelete}:Props) => {
-    return (
-        <div className={"object-cover w-full h-2/5 relative"} id="certificate">
-            <img src={certificatebg} alt="background" className="w-full h-full object-cover" />
-            <div className="absolute w-4/5 top-1/6 left-1/2 -translate-x-1/2 text-center flex flex-col gap-5">
-                <h4 className="text-3xl w-full text-[var(--accent)] font-semibold font-serif">Certificate of {certificate.type == 'premium'?"Achievement":"Participation"}</h4>
-                <p className="font-serif text-sm">This certifies that</p>
-                <h1 className="text-4xl w-full text-sky-500/100 dark:text-sky-400/100 font-bold font-serif">{certificate.user.name}</h1>
-                <p className="font-serif text-sm">has successfully completed all sessions and project required for</p>
-                <h4 className="text-4xl w-full text-[var(--accent)] font-medium font-serif">{certificate.bootcamp.name}</h4>
+/*
+ * The certificate is rendered by the backend from the official BINUS template,
+ * so the preview shows that same image rather than re-creating the design in
+ * CSS. One renderer means the preview and the downloaded file cannot drift.
+ */
+const CertificateCard = ({ certificate, onDelete }: Props) => {
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
 
-            </div>
-            <div className="absolute w-4/5 bottom-1/8 left-1/2 -translate-x-1/2 flex items-center justify-center gap-10">
-            <div className="text-center w-2/5 flex flex-col items-center">
-                <p className="font-serif text-sm">April 4th 2025</p>
-                <p className="font-serif text-sm">Bina Nusantara University</p>
-                <img src={sign2} alt="sign" className="h-20"/>
-                <p className="font-serif text-sm">Ir. William Christian, S.Kom., MTI</p>
-                <p className="font-serif text-sm">Dean</p>
-            </div>
-            <div className="text-center w-2/5 flex flex-col items-center">
-                <p className="font-serif text-sm">April 4th 2025</p>
-                <p className="font-serif text-sm">Bina Nusantara University</p>
-                <img src={sign} alt="sign" className="h-20"/>
-                <p className="font-serif text-sm">Axel Kurniawan</p>
-                <p className="font-serif text-sm">Instructor</p>
-            </div>
-            
-            </div>
-            {onDelete && (
-                <div className="absolute top-4 right-4">
-                    <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() => onDelete(certificate.id)}
-                    >
-                        <Trash2 className="w-4 h-4 mr-2" />
-                        Undo
-                    </Button>
-                </div>
-            )}
+  return (
+    <div className="relative w-full" id="certificate">
+      {/* A4 landscape, so the box keeps its shape while the image loads */}
+      <div className="relative w-full overflow-hidden rounded-md border bg-white" style={{ aspectRatio: "11.694 / 8.264" }}>
+        {state === "loading" && (
+          <div className="absolute inset-0 animate-pulse bg-slate-100" />
+        )}
+
+        {state === "error" ? (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-6 text-center">
+            <p className="font-medium text-slate-700">Certificate preview unavailable</p>
+            <p className="text-sm text-slate-500">
+              The certificate could not be generated. Try again, or contact support if it persists.
+            </p>
+          </div>
+        ) : (
+          <img
+            src={certificatePreviewUrl(certificate.id)}
+            alt={`Certificate for ${certificate.user.name} - ${certificate.bootcamp.name}`}
+            className="h-full w-full object-contain"
+            onLoad={() => setState("ready")}
+            onError={() => setState("error")}
+          />
+        )}
+      </div>
+
+      {onDelete && (
+        <div className="absolute top-4 right-4">
+          <Button variant="destructive" size="sm" onClick={() => onDelete(certificate.id)}>
+            <Trash2 className="mr-2 h-4 w-4" />
+            Undo
+          </Button>
         </div>
-    )
-}
+      )}
+    </div>
+  );
+};
 
-export default CertificateCard
+export default CertificateCard;

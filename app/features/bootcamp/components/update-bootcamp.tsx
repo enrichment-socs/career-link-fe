@@ -51,6 +51,10 @@ export const UpdateBootcamp = ({
       speaker_id: bootcamp.speaker_id,
       short_name: bootcamp.short_name,
       about_this_bootcamp: bootcamp.about_this_bootcamp,
+      certificate_program_name: bootcamp.certificate_program_name ?? "",
+      certificate_track: bootcamp.certificate_track ?? "",
+      certificate_signatory_name: bootcamp.certificate_signatory_name ?? "",
+      certificate_signatory_title: bootcamp.certificate_signatory_title ?? "",
     },
   });
 
@@ -140,6 +144,41 @@ export const UpdateBootcamp = ({
               label="Speaker Name"
               type="text"
               name="speaker_id"
+            />
+
+            <div className="pt-2">
+              <h4 className="font-semibold">Certificate</h4>
+              <p className="text-sm text-muted-foreground">
+                Printed on certificates for this bootcamp. Leave blank to use the defaults.
+              </p>
+            </div>
+            <Field
+              control={form.control}
+              placeholder="IT Bootcamp Program"
+              label="Program Name"
+              type="text"
+              name="certificate_program_name"
+            />
+            <Field
+              control={form.control}
+              placeholder="Defaults to the bootcamp name"
+              label="Track"
+              type="text"
+              name="certificate_track"
+            />
+            <Field
+              control={form.control}
+              placeholder="Ir. Andry Chowanda, S.Kom., MM, Ph.D"
+              label="Signatory Name"
+              type="text"
+              name="certificate_signatory_name"
+            />
+            <Field
+              control={form.control}
+              placeholder="Head of CS Department - Greater Jakarta"
+              label="Signatory Title"
+              type="text"
+              name="certificate_signatory_title"
             />
           </>
         )}

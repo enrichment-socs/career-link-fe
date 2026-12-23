@@ -20,7 +20,14 @@ export const updateBootcampInputSchema = z.object({
     { message: "Invalid image file type" }
   ).optional(),
   short_name: z.string().min(1, "Short name is required"),
-  about_this_bootcamp: z.string().min(1, "About this bootcamp is required")
+  about_this_bootcamp: z.string().min(1, "About this bootcamp is required"),
+  // Printed on the certificate. Left blank, each falls back to the value
+  // configured on the server, except the track which falls back to the
+  // bootcamp name.
+  certificate_program_name: z.string().max(255).optional(),
+  certificate_track: z.string().max(255).optional(),
+  certificate_signatory_name: z.string().max(255).optional(),
+  certificate_signatory_title: z.string().max(255).optional(),
 });
 
 export type UpdateBootcampInput = z.infer<typeof updateBootcampInputSchema>;

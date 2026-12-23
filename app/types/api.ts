@@ -90,6 +90,10 @@ export type Bootcamp = {
   sessions: Session[];
   speaker_id: string;
   batch:number;
+  certificate_program_name: string | null;
+  certificate_track: string | null;
+  certificate_signatory_name: string | null;
+  certificate_signatory_title: string | null;
 };
 
 export type BootcampCategory = {
